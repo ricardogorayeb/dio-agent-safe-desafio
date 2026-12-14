@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Conduz uma análise defensiva de segurança coletando contexto e avaliando risco | "Subi um servidor Ubuntu na internet e acho que ele está vulnerável." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -103,6 +104,51 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 - Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
 ```
 
+**🛡️ Análise de vulnerabilidades**
+
+```
+Quero analisar a segurança de um ambiente ou código de estudo.
+- Sistema ou código analisado: [ex: servidor Ubuntu, aplicação Python de login]
+- Tipo de ambiente: [laboratório próprio / produção com autorização]
+- Tecnologia envolvida: [ex: Apache na porta 443, SQLite]
+- Comportamento observado: [ex: instalação padrão recém-subida, dúvida sobre SQL Injection]
+```
+
+---
+
+## 🛡️ Especialização em Cibersegurança
+
+Esta especialização foi criada para ensinar a pensar como um profissional de segurança da informação, instruindo o estudante sobre como agir durante uma análise defensiva — coletando o contexto do ambiente antes de sugerir qualquer comando ou correção.
+
+### Arquivos criados e alterados
+
+- [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) e [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md): roteiro passo a passo da skill e documentação de leitura humana.
+- [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md): base conceitual com vulnerabilidade, ameaça, risco, Tríade CID, Matriz de Risco 3x3 e boas práticas defensivas.
+- [`agent/persona.md`](agent/persona.md) e [`AGENTS.md`](AGENTS.md): inclusão do valor de responsabilidade ética/defensiva e registro da nova skill e base de conhecimento.
+- [`agent/app.py`](agent/app.py) e [`tests/test_app.py`](tests/test_app.py): laboratório prático de mitigação de SQL Injection e proteção de credenciais (rode os testes com `python3 -m unittest discover -s tests -v`).
+
+### Como rodar e melhorias implementadas
+
+Para executar o agente especializado, abra a pasta raiz deste repositório em um harness compatível com o padrão `AGENTS.md` (como **Google Antigravity** ou **Hermes**, rodando o comando a partir da raiz do projeto).
+
+As melhorias implementadas foram:
+- **Correção do código [`agent/app.py`](agent/app.py)** para eliminar a possibilidade de SQL Injection (usando consultas parametrizadas, além de hash `PBKDF2-SHA256` e testes automatizados em [`tests/test_app.py`](tests/test_app.py));
+- **Adição de Matriz de Impacto, Probabilidade e Severidade** em [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) com saída padronizada na skill para comparar casos.
+
+### Evidências e testes práticos
+
+**1. Coleta de contexto passo a passo (uma pergunta por vez antes de sugerir comandos):**
+
+![Coleta inicial de contexto pelo agente](docs/tela1.png)
+
+**2. Fechamento do cenário e explicação conceitual com Tríade CID:**
+
+![Fechamento do contexto e explicação da falha](docs/tela2.png)
+
+**3. Investigação guiada e recomendações defensivas:**
+
+![Como profissionais investigam e melhorias recomendadas](docs/tela3.png)
+
 ---
 
 ## 🔄 Mantenha o DIO Agent atualizado
@@ -114,17 +160,24 @@ O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, 
 ## 🗂️ Estrutura do repositório
 
 ```
-dio-agent/
+dio-agent-safe-desafio/
 ├── README.md                Este guia
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
+│   ├── app.py               Código de laboratório (login com SQL parametrizado e PBKDF2)
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           O que o agente sabe sobre a DIO e fundamentos de segurança
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/  Nova skill de análise defensiva de vulnerabilidades
+├── tests/
+│   └── test_app.py          Testes automatizados de autenticação e mitigação de SQLi
 └── docs/
     ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── youcom-mcp.md        Como conectar a busca do You.com
+    ├── tela1.png            Print da coleta inicial de contexto
+    ├── tela2.png            Print do conceito e Tríade CID
+    └── tela3.png            Print da investigação e melhorias defensivas
 ```
 
 ---
